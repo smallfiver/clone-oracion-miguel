@@ -10,7 +10,7 @@
  * Step 5 (I0HYn1) -> Quiz: ¿Te esfuerzas? -> Step 6
  * Step 6 (D7XtyD) -> Quiz: ¿Temes por alguien? -> Step 7
  * Step 7 (jDg5Sc) -> Quiz: Señales espirituales -> Step 8
- * Step 8 (rM5OMj) -> Audio + Button -> Step 9
+ * Step 8 (rM5OMj) -> Texto motivacional + Button -> Step 9
  * Step 9 (T74MVr) -> Texto motivacional + Button -> Step 10
  * Step 10 (SxXXn2) -> Quiz: ¿Estás dispuesto? -> Step 11
  * Step 11 (qNaFkE) -> Quiz: ¿Te comprometes? -> Step 12
@@ -42,8 +42,8 @@
       'step-5',   // Quiz: Esfuerzo
       'step-6',   // Quiz: Seguridad
       'step-7',   // Quiz: Señales
-      'step-8',   // Audio
-      'step-9',   // Texto motivacional
+      'step-8',   // Texto motivacional
+      'step-9',   // Texto motivacional 2
       'step-10',  // Quiz: Dispuesto
       'step-11',  // Quiz: Comprometes
       'step-12',  // Quiz: Listo
@@ -80,6 +80,7 @@
     showStep(0);
     setupOptionListeners();
     setupButtonListeners();
+    setupBackButtons();
     updateProgressBar();
   }
 
@@ -113,6 +114,13 @@
   // Go to next step
   function goNext() {
     showStep(currentStepIndex + 1);
+  }
+
+  // Go to previous step
+  function goBack() {
+    if (currentStepIndex > 0) {
+      showStep(currentStepIndex - 1);
+    }
   }
 
   // Jump to specific step by ID
@@ -174,6 +182,16 @@
     });
   }
 
+  // Setup back button listeners
+  function setupBackButtons() {
+    document.querySelectorAll('.back-button').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        goBack();
+      });
+    });
+  }
+
   // Update progress bar
   function updateProgressBar() {
     const totalSteps = FUNNEL_CONFIG.stepOrder.length;
@@ -184,7 +202,7 @@
     }
   }
 
-  // Loading sequence (Step 14)
+  // Loading sequence (Step 14) - All bars visible simultaneously
   function startLoadingSequence() {
     const loadings = document.querySelectorAll('#step-14 .loading-container');
     let completedCount = 0;
@@ -193,11 +211,15 @@
     loadings.forEach((loading, index) => {
       const bar = loading.querySelector('.loading-bar-fill');
       const percent = loading.querySelector('.loading-percent');
-      const startDelay = parseInt(loading.dataset.starts || '0') * 1000;
       const duration = parseInt(loading.dataset.seconds || '8') * 1000;
 
+      // All bars visible from start
+      loading.style.display = 'flex';
+
+      // Stagger the start slightly for natural feel
+      const startDelay = index * 500;
+
       setTimeout(() => {
-        loading.style.display = 'block';
         animateLoading(bar, percent, duration, () => {
           completedCount++;
           if (completedCount === totalLoadings) {
