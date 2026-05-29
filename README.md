@@ -96,3 +96,53 @@ Como o projeto foi reconstruído em HTML, CSS e JS puros, você não precisa de 
    npx live-server
    ```
    Depois acesse `http://localhost:8080` no seu navegador.
+
+---
+
+## ⚠️ Nota sobre a VSL (Video Sales Letter)
+
+Os vídeos do funil são hospedados na plataforma **ConverteAI (VTurb)** e possuem proteção de domínio. Isso significa que os embeds só funcionam quando carregados a partir de domínios autorizados (como `oracionmiguel.online`).
+
+### Como configurar os vídeos para funcionar no seu domínio:
+
+1. **Acesse sua conta ConverteAI** em [https://converteai.net](https://converteai.net)
+2. Vá até as configurações de cada player e adicione o seu domínio na lista de domínios autorizados.
+3. Os IDs dos players que precisam ser configurados são:
+   - `69df9378d951d4c0af5c28eb` (VSL principal)
+   - `69a2fee14c54c72e8c75001b` (Depoimento 1)
+   - `69a300d36d8aeabb2b1fe8ce` (Depoimento 2)
+   - `6999fca91619114c9714c93c` (Vídeo introdutório)
+4. Caso não tenha acesso à conta ConverteAI original, substitua os IDs nos iframes do `index.html` pelos IDs dos seus próprios players.
+
+### Placeholder atual:
+No clone local, os iframes apontam para os embeds originais da ConverteAI. Se abertos fora do domínio autorizado, exibirão uma tela preta ou mensagem de erro. Isso é comportamento esperado da proteção anti-pirataria da plataforma.
+
+---
+
+## 🔐 Plataforma Original
+
+O funil foi construído originalmente na plataforma **InLead Digital** (inlead.digital), que utiliza:
+- **Next.js** como framework de renderização
+- **CryptoJS AES** para criptografia dos dados do funil (proteção anti-clone)
+- **ConverteAI/VTurb** para hospedagem de vídeos com proteção de domínio
+- **Hotmart** como plataforma de checkout e pagamento
+
+---
+
+## 📊 Métricas do Funil
+
+| Métrica | Valor |
+| :--- | :--- |
+| Total de Steps | 16 |
+| Perguntas do Quiz | 8 |
+| Vídeos (ConverteAI) | 4 |
+| Áudios | 1 |
+| Imagens | 8 |
+| Delay do CTA (VSL) | 180s (3 min) |
+| Delay das Notificações | 230s |
+| Intervalo entre Notificações | 6s |
+| Checkout | Hotmart |
+
+---
+
+*Clone realizado em Maio/2026 para fins de estudo e análise de funis de vendas.*
